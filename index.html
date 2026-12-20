@@ -408,7 +408,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset
     </div>
     <p class="not rv">No incluye grabación, edición ni publicación del contenido, la gestión de campañas ni la inversión en publicidad, ni diseño de logo, identidad visual o página web.</p>
     <p class="up rv"><b>¿Después querés que lo hagamos nosotros?</b> Podés pasar a uno de nuestros planes mensuales con grabación y edición incluidas, y arrancás con la estrategia ya armada, sin repetir el diagnóstico.</p>
-    <button class="next rv" id="cta">Quiero reservar mi lugar <span aria-hidden="true">→</span></button>
     <div class="foot">Asesoría 1 a 1 de marca y contenido</div>
   </div>
 </section>
@@ -499,13 +498,6 @@ document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?docume
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)&&!e.target.closest('button,a')){e.preventDefault();go(idx()+1)}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(idx()-1)}});
 const onScroll=()=>{const i=idx();[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));const h=document.documentElement;document.getElementById('bar').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-/* CTA: soft orbit pulse */
-document.getElementById('cta').addEventListener('click',e=>{
-  if(reduce)return;const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-  for(let k=0;k<3;k++){const p=document.createElement('div');p.className='pulse';p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);
-    p.animate([{transform:'scale(1)',opacity:.9},{transform:`scale(${16+k*6})`,opacity:0}],{duration:1400,delay:k*180,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=()=>p.remove()}
-});
 }
 </script>
 </body>
